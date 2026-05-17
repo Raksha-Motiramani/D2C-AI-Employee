@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model UnifiedEvent {
+
+  id             String   @id @default(cuid())
+
+  merchantId     String
+
+  source         String
+
+  sourceRecordId String
+
+  entityType     String
+
+  amount         Float?
+
+  status         String?
+
+  metadata       Json?
+
+  rawPayload     Json
+
+  createdAt      DateTime
+
+  insertedAt     DateTime @default(now())
+
+  @@unique([merchantId, source, sourceRecordId])
+}
+
+model AgentRun {
+
+  id              String   @id @default(cuid())
+
+  agentName       String
+
+  status          String
+
+  findings        Json
+
+  recommendation  String
+
+  reasoning       String
+
+  createdAt       DateTime @default(now())
+}
